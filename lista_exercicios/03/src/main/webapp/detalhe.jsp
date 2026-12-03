@@ -1,7 +1,5 @@
-<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-
-language="java" %>
 <!DOCTYPE html>
 <html lang="pt-br">
     <head>
@@ -20,5 +18,10 @@ language="java" %>
         <p><strong>Cidade:</strong> ${not empty pessoaDestaque.cidade ? pessoaDestaque.cidade.nome : 'Não informada'}</p>
         <p><strong>Estado:</strong> ${not empty pessoaDestaque.cidade.estado ? pessoaDestaque.cidade.estado.sigla : '-'}</p>
         <p><strong>País:</strong> ${not empty pessoaDestaque.cidade.estado.pais.nome ? pessoaDestaque.cidade.estado.pais.nome : '-'}</p>
+
+        <c:url var="urlVoltar" value="pessoa">
+             <c:param name="acao" value="listar" />
+        </c:url>
+        <a href="${urlVoltar}">Voltar</a>
     </body>
 </html>

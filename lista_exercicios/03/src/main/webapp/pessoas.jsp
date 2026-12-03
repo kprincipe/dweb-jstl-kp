@@ -59,7 +59,7 @@ language="java" %>
         </tr>
         <c:forEach var="p" items="${listaPessoas}" varStatus="status">
 
-        <c:if test="${cidadeFiltro == p.cidade.id  || cidadeFiltro == ''}">
+        <c:if test="${cidadeFiltro == p.cidade.id  || cidadeFiltro == '' || cidadeFiltro == null}">
         <tr
             <c:if test="${status.index % 2 == 0}">
                 style="background-color: #f2f2f2;"
@@ -96,6 +96,13 @@ language="java" %>
             <c:param name="acao" value="editar" />
             <c:param name="id" value="${p.id}" />
             </c:url>
+
+            <c:url var="urlDetalhar" value="pessoa">
+                <c:param name="acao" value="detalhar" />
+                <c:param name="id" value="${p.id}" />
+            </c:url>
+
+            <a href="${urlDetalhar}">Detalhar</a> |
 
             <a href="${urlEditar}">Editar</a> |
             <form method="POST" action="pessoa?acao=remover" style="display:inline;">
